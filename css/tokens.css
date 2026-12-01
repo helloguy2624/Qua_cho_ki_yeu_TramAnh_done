@@ -1,0 +1,69 @@
+/* =========================================================
+   BLUE HORIZON — Design Tokens & Visual Identity
+   ========================================================= */
+
+:root {
+  /* Core Palette */
+  --deep-navy: #102A56;
+  --ocean-blue: #246BCE;
+  --sky-blue: #73BDF5;
+  --ice-blue: #C5E9FF;
+  --cloud-white: #F5FAFF;
+
+  /* Extended Tonal Steps (Derived strictly from the 5 core colors) */
+  --abyss-navy: #091936;
+  --midnight-blue: #0D2248;
+  --cerulean-glow: rgba(115, 189, 245, 0.35);
+  --ice-glow: rgba(197, 233, 255, 0.48);
+  --white-soft: rgba(245, 250, 255, 0.86);
+  --white-muted: rgba(197, 233, 255, 0.72);
+  --white-subtle: rgba(197, 233, 255, 0.42);
+
+  /* Glassmorphism Surfaces */
+  --glass-bg: rgba(16, 42, 86, 0.46);
+  --glass-bg-elevated: rgba(16, 42, 86, 0.68);
+  --glass-bg-light: rgba(245, 250, 255, 0.11);
+  --glass-border: rgba(197, 233, 255, 0.22);
+  --glass-border-strong: rgba(197, 233, 255, 0.38);
+  --glass-blur: blur(10px);
+  --glass-shadow: 0 18px 42px rgba(9, 25, 54, 0.42), inset 0 1px 0 rgba(245, 250, 255, 0.16);
+
+  /* Typography */
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono-alt: 'Manrope', sans-serif;
+
+  /* Type Scale */
+  --text-xs: clamp(0.72rem, 0.7rem + 0.15vw, 0.8rem);
+  --text-sm: clamp(0.84rem, 0.8rem + 0.2vw, 0.94rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.25vw, 1.06rem);
+  --text-lg: clamp(1.1rem, 1rem + 0.45vw, 1.32rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 1vw, 1.95rem);
+  --text-2xl: clamp(1.9rem, 1.45rem + 2.2vw, 3.1rem);
+  --text-hero: clamp(2.4rem, 1.65rem + 3.6vw, 4.75rem);
+
+  /* Spacing & Layout */
+  --radius-pill: 9999px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --container-max: 1120px;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 220ms;
+  --dur-med: 480ms;
+  --dur-scene: 850ms;
+
+  /* Z-index layers */
+  --z-sky-bg: 0;
+  --z-clouds: 2;
+  --z-canvas: 4;
+  --z-rays: 5;
+  --z-scene: 10;
+  --z-hud: 30;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-transition: 70;
+}

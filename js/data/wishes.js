@@ -1,0 +1,357 @@
+/**
+ * BLUE HORIZON — Nội dung lời chúc & địa điểm (Tiếng Việt)
+ * --------------------------------------------------------
+ * Toàn bộ lời chúc viết bằng tiếng Việt tự nhiên, chân thành,
+ * điểm xuyết rất nhẹ một vài thuật ngữ thiên văn tiếng Anh (~1-2%).
+ */
+
+export const OPENING_CONTENT = {
+  greeting: 'CHÀO TRÂM ANH!',
+  subtitleVi: 'Một món quà nhỏ dành cho ngày đặc biệt của Tranh.',
+  subtitleEn: 'Có người đã chuẩn bị một chuyến du hành bầu trời nhỏ dành riêng cho Trâm Anh.',
+  exploreLabel: 'KHÁM PHÁ BẦU TRỜI',
+  whatIsThisLabel: 'ĐÂY LÀ GÌ?',
+  whatIsThisTitle: 'BLUE HORIZON',
+  whatIsThisBody:
+    'Đây là một góc nhỏ được tạo ra để gửi đến cậu vài lời chúc nhân dịp kết thúc những năm tháng cấp ba. Cứ khám phá nhé!',
+  closeLabel: 'ĐÓNG',
+};
+
+export const DESTINATIONS = [
+  {
+    id: 'the-sun',
+    name: 'MẶT TRỜI',
+    subtitle: 'Lời chào đầu tiên · Sun',
+    tooltip: 'Ánh nắng đầu tiên và lời chào gửi đến ngày chụp kỷ yếu của Tranh.',
+    mapPos: { x: 20, y: 27 },
+  },
+  {
+    id: 'wish-stars',
+    name: 'NHỮNG NGÔI SAO ƯỚC',
+    subtitle: '18 điều ước · Nebula',
+    tooltip: '18 ngôi sao nhỏ mang theo những lời chúc cho chặng đường phía trước.',
+    mapPos: { x: 48, y: 22 },
+  },
+  {
+    id: 'cloud-nine',
+    name: 'CHÍN TẦNG MÂY',
+    subtitle: 'Trạm tích cực',
+    tooltip: 'Bốn tầng mây nhẹ nhàng cho tâm trạng vui, may mắn và tương lai rộng mở.',
+    mapPos: { x: 77, y: 31 },
+  },
+  {
+    id: 'lucky-planet',
+    name: 'HÀNH TINH MAY MẮN',
+    subtitle: 'Tín hiệu ngẫu nhiên · Orbit',
+    tooltip: 'Chạm vào hành tinh xanh để nhận một tín hiệu tích cực ngẫu nhiên.',
+    mapPos: { x: 31, y: 66 },
+  },
+  {
+    id: 'the-horizon',
+    name: 'ĐƯỜNG CHÂN TRỜI',
+    subtitle: 'Lời nhắn cuối',
+    tooltip: 'Nơi khép lại năm cuối cấp và mở ra một hành trình mới.',
+    mapPos: { x: 68, y: 68 },
+  },
+];
+
+export const THE_SUN_CONTENT = {
+  eyebrow: 'TRẠM 01 · ÁNH NẮNG SUN',
+  title: 'MỘT LỜI CHÚC NHỎ GỬI TRÂM ANH',
+  paragraphs: [
+    'Chào Trâm Anh!',
+    'Nhân dịp Trâm Anh chuẩn bị lưu lại những khoảnh khắc cuối cùng của thời học sinh, tớ muốn gửi cậu một món quà nhỏ này.',
+    'Mong rằng buổi chụp kỷ yếu sẽ thật vui, có thật nhiều ảnh đẹp và những kỷ niệm đáng nhớ.',
+    'Hy vọng những điều nhỏ bé ở đây sẽ khiến ngày hôm nay của Tranh thú vị hơn một chút!',
+  ],
+  closingQuote: 'Mỗi khoảnh khắc nhỏ bé đều xứng đáng được lưu giữ lại.',
+};
+
+export const WISH_THEMES = [
+  { id: 'all', label: 'Tất cả sao' },
+  { id: 'youth', label: 'Thanh xuân & Kỷ niệm' },
+  { id: 'exams', label: 'Thi cử & Thành công' },
+  { id: 'future', label: 'Tương lai & Ước mơ' },
+  { id: 'friendship', label: 'Tình bạn' },
+  { id: 'happiness', label: 'Niềm vui & May mắn' },
+  { id: 'unexpected', label: 'Điều bất ngờ' },
+];
+
+export const WISH_STARS_LIST = [
+  {
+    id: 'wish-01',
+    code: 'ĐIỀU ƯỚC 01 — THANH XUÂN',
+    theme: 'youth',
+    themeLabel: 'Thanh xuân & Kỷ niệm',
+    text: 'Mong rằng những năm tháng cấp ba sẽ luôn là một phần ký ức thật đẹp mà mỗi khi nhớ lại, cậu đều cảm thấy vui.',
+    pos: { x: 14, y: 24 },
+    size: 1.15,
+  },
+  {
+    id: 'wish-02',
+    code: 'ĐIỀU ƯỚC 02 — THI CỬ',
+    theme: 'exams',
+    themeLabel: 'Thi cử & Thành công',
+    text: 'Chúc Trâm Anh có một giai đoạn ôn thi thật thuận lợi, giữ được sự bình tĩnh và đạt được kết quả mà mình mong muốn.',
+    pos: { x: 25, y: 17 },
+    size: 1.05,
+  },
+  {
+    id: 'wish-03',
+    code: 'ĐIỀU ƯỚC 03 — TƯƠNG LAI',
+    theme: 'future',
+    themeLabel: 'Tương lai & Ước mơ',
+    text: 'Mong Tranh sẽ có đủ dũng khí để theo đuổi những điều mình thực sự yêu thích.',
+    pos: { x: 37, y: 28 },
+    size: 1.2,
+  },
+  {
+    id: 'wish-04',
+    code: 'ĐIỀU ƯỚC 04 — TÌNH BẠN',
+    theme: 'friendship',
+    themeLabel: 'Tình bạn',
+    text: 'Chúc cậu gặp được thật nhiều người thú vị, những người bạn tốt và những người khiến hành trình phía trước trở nên đáng nhớ hơn.',
+    pos: { x: 49, y: 18 },
+    size: 1.1,
+  },
+  {
+    id: 'wish-05',
+    code: 'ĐIỀU ƯỚC 05 — NIỀM VUI',
+    theme: 'happiness',
+    themeLabel: 'Niềm vui & May mắn',
+    text: 'Mong những ngày bình thường cũng có thật nhiều điều nhỏ bé khiến Trâm Anh vui.',
+    pos: { x: 61, y: 25 },
+    size: 1.0,
+  },
+  {
+    id: 'wish-06',
+    code: 'ĐIỀU ƯỚC 06 — MAY MẮN',
+    theme: 'happiness',
+    themeLabel: 'Niềm vui & May mắn',
+    text: 'Chúc Tranh luôn gặp may mắn, đặc biệt là vào những lúc cần một chút phép màu.',
+    pos: { x: 74, y: 16 },
+    size: 1.15,
+  },
+  {
+    id: 'wish-07',
+    code: 'ĐIỀU ƯỚC 07 — KỶ YẾU',
+    theme: 'youth',
+    themeLabel: 'Thanh xuân & Kỷ niệm',
+    text: 'Chúc từng bức ảnh kỷ yếu hôm nay đều bắt được nụ cười tự nhiên và rạng rỡ nhất của cậu dưới nắng.',
+    pos: { x: 85, y: 27 },
+    size: 1.05,
+  },
+  {
+    id: 'wish-08',
+    code: 'ĐIỀU ƯỚC 08 — BÌNH TĨNH',
+    theme: 'exams',
+    themeLabel: 'Thi cử & Thành công',
+    text: 'Mong mỗi buổi tối học bài của Trâm Anh luôn nhẹ nhàng, tỉnh táo, không quá áp lực và luôn ngủ đủ giấc.',
+    pos: { x: 18, y: 45 },
+    size: 0.95,
+  },
+  {
+    id: 'wish-09',
+    code: 'ĐIỀU ƯỚC 09 — CHÂN TRỜI MỚI',
+    theme: 'future',
+    themeLabel: 'Tương lai & Ước mơ',
+    text: 'Chúc cánh cửa tiếp theo Tranh chọn sẽ rộng mở, đúng với kỳ vọng và mang lại nhiều trải nghiệm xứng đáng.',
+    pos: { x: 31, y: 49 },
+    size: 1.1,
+  },
+  {
+    id: 'wish-10',
+    code: 'ĐIỀU ƯỚC 10 — ĐỒNG HÀNH',
+    theme: 'friendship',
+    themeLabel: 'Tình bạn',
+    text: 'Mong rằng đi đến đâu cậu cũng tìm thấy những người sẵn sàng lắng nghe, chia sẻ và ủng hộ cậu hết mình.',
+    pos: { x: 45, y: 41 },
+    size: 1.0,
+  },
+  {
+    id: 'wish-11',
+    code: 'ĐIỀU ƯỚC 11 — BẤT NGỜ NHỎ',
+    theme: 'unexpected',
+    themeLabel: 'Điều bất ngờ',
+    text: 'Chúc Trâm Anh thi thoảng lại gặp một điều bất ngờ dễ thương: một bài hát hay, một buổi chiều đẹp trời hay một tin vui bất chợt.',
+    pos: { x: 58, y: 47 },
+    size: 1.2,
+  },
+  {
+    id: 'wish-12',
+    code: 'ĐIỀU ƯỚC 12 — TỰ TIN',
+    theme: 'exams',
+    themeLabel: 'Thi cử & Thành công',
+    text: 'Khi bước vào phòng thi, mong Tranh luôn vững vàng như một ngôi sao Neutron, tin vào tất cả nỗ lực mình đã tích lũy suốt thời gian qua.',
+    pos: { x: 70, y: 42 },
+    size: 1.0,
+  },
+  {
+    id: 'wish-13',
+    code: 'ĐIỀU ƯỚC 13 — HOÀI NIỆM',
+    theme: 'youth',
+    themeLabel: 'Thanh xuân & Kỷ niệm',
+    text: 'Hy vọng sau này nhìn lại màu áo đồng phục và khoảng sân trường quen thuộc, lòng cậu vẫn thấy ấm áp và bình yên.',
+    pos: { x: 83, y: 48 },
+    size: 1.08,
+  },
+  {
+    id: 'wish-14',
+    code: 'ĐIỀU ƯỚC 14 — TRƯỞNG THÀNH',
+    theme: 'future',
+    themeLabel: 'Tương lai & Ước mơ',
+    text: 'Chúc Trâm Anh trưởng thành theo nhịp độ riêng của mình, không cần vội vàng, chỉ cần vững vàng và vui vẻ.',
+    pos: { x: 21, y: 69 },
+    size: 1.05,
+  },
+  {
+    id: 'wish-15',
+    code: 'ĐIỀU ƯỚC 15 — GẶP GỠ',
+    theme: 'friendship',
+    themeLabel: 'Tình bạn',
+    text: 'Mong những cuộc hẹn cùng bạn bè sau khi ra trường vẫn luôn rộn ràng tiếng cười như những giờ ra chơi năm lớp 12.',
+    pos: { x: 36, y: 73 },
+    size: 1.12,
+  },
+  {
+    id: 'wish-16',
+    code: 'ĐIỀU ƯỚC 16 — CÂN BẰNG',
+    theme: 'happiness',
+    themeLabel: 'Niềm vui & May mắn',
+    text: 'Chúc Tranh luôn giữ được sự cân bằng giữa cố gắng hết mình và biết tự thưởng cho bản thân những khoảng nghỉ thư giãn.',
+    pos: { x: 51, y: 67 },
+    size: 1.0,
+  },
+  {
+    id: 'wish-17',
+    code: 'ĐIỀU ƯỚC 17 — TRỜI XANH',
+    theme: 'unexpected',
+    themeLabel: 'Điều bất ngờ',
+    text: 'Chúc bầu trời những ngày quan trọng của Trâm Anh luôn xanh trong, nắng vừa đủ đẹp và tối về có ánh trăng Moon dịu nhẹ.',
+    pos: { x: 66, y: 74 },
+    size: 1.15,
+  },
+  {
+    id: 'wish-18',
+    code: 'ĐIỀU ƯỚC 18 — RẠNG RỠ',
+    theme: 'unexpected',
+    themeLabel: 'Điều bất ngờ',
+    text: 'Mong những ước mơ của cậu sẽ có lúc bừng sáng rực rỡ như một vụ nổ siêu tân tinh, mang theo thật nhiều niềm vui mới.',
+    pos: { x: 80, y: 69 },
+    size: 1.05,
+  },
+];
+
+export const CONSTELLATION_EDGES = [
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [4, 5],
+  [5, 6],
+  [0, 7],
+  [7, 8],
+  [8, 9],
+  [9, 10],
+  [10, 11],
+  [11, 12],
+  [7, 13],
+  [13, 14],
+  [14, 15],
+  [15, 16],
+  [16, 17],
+  [9, 3],
+  [10, 4],
+];
+
+export const CLOUD_NINE_ITEMS = [
+  {
+    id: 'good-mood',
+    title: 'TÂM TRẠNG VUI',
+    tagline: 'Tinh thần tươi sáng',
+    message: 'Mong hôm nay Tranh luôn có thật nhiều lý do để vui vẻ.',
+  },
+  {
+    id: 'good-luck',
+    title: 'MỌI ĐIỀU SUÔN SẺ',
+    tagline: 'Thuận buồm xuôi gió',
+    message: 'Chúc mọi chuyện sắp tới đều thuận lợi và suôn sẻ.',
+  },
+  {
+    id: 'good-people',
+    title: 'NHỮNG NGƯỜI BẠN TỐT',
+    tagline: 'Đồng hành ấm áp',
+    message: 'Mong Trâm Anh gặp được những người tốt bụng và thú vị trên hành trình phía trước.',
+  },
+  {
+    id: 'good-future',
+    title: 'TƯƠNG LAI RỘNG MỞ',
+    tagline: 'Chân trời mới',
+    message: 'Mong tương lai sẽ mang đến cho cậu nhiều cơ hội tuyệt vời.',
+  },
+];
+
+export const LUCKY_PLANET_CONTENT = {
+  eyebrow: 'TRẠM 04 · QUỸ ĐẠO ORBIT',
+  title: 'HÀNH TINH MAY MẮN CỦA TRANH',
+  subtitle: 'Chạm vào hành tinh để xem vũ trụ hôm nay gửi tín hiệu gì cho cậu nhé.',
+  tryAgainLabel: 'THỬ LẠI',
+  predictions: [
+    '100% cơ hội gặp chuyện vui hôm nay.',
+    'Vũ trụ dự đoán Trâm Anh sẽ có một năm thật nhiều trải nghiệm thú vị.',
+    'Một chút may mắn đang trên đường tìm đến cậu.',
+    'Chúc Tranh luôn có đủ năng lượng để biến những kế hoạch thành hiện thực.',
+    'Hôm nay là ngày rất hợp để chụp được ít nhất ba tấm ảnh ưng ý.',
+    'Ánh nắng hôm nay đang đứng về phía cậu đấy.',
+    'Sắp tới Trâm Anh sẽ nghe được một tin khiến bản thân nhẹ nhõm và vui hẳn lên.',
+    'Một cơ hội mới thú vị đang lặng lẽ tiến về quỹ đạo của cậu.',
+    'Tỉ lệ gặp toàn người dễ mến trong tuần này: 99.9%.',
+    'Những nỗ lực âm thầm của Tranh rồi sẽ trả về kết quả rất xứng đáng.',
+    'Hôm nay tinh thần minh mẫn, làm việc gì cũng vào guồng nhanh bất ngờ.',
+    'Vũ trụ gửi lời nhắn: mọi chuyện rồi sẽ ổn theo cách tốt đẹp nhất.',
+    'Cậu sắp có một khoảnh khắc cười thả ga cùng bạn bè.',
+    'Năng lượng tích cực của cậu hôm nay đủ để làm sáng cả một góc trời.',
+    'Một bài hát đúng tâm trạng sắp tình cờ vang lên vào lúc cậu cần nhất.',
+    'Chúc mọi lựa chọn sắp tới của Trâm Anh đều đúng thời điểm và thuận lợi.',
+    'Bầu trời ghi nhận: sự bình tĩnh sẽ là siêu năng lực của cậu trong mùa thi.',
+    'Có một điều tốt đẹp nhỏ bé đang chờ cậu vào cuối ngày hôm nay.',
+    'Những kỷ niệm đẹp nhất của năm cuối cấp đang được lưu lại rất trọn vẹn.',
+    'Hành trình đại học phía trước hứa hẹn nhiều người bạn hợp tần số với Tranh.',
+    'Hôm nay không cần vội, mọi thứ vẫn đang diễn ra đúng nhịp.',
+    'Một ý tưởng hay ho bất chợt sẽ ghé thăm cậu trong tuần này.',
+    'Cậu sẽ tìm thấy niềm vui ngay cả trong những ngày bận rộn nhất.',
+    'Tín hiệu từ tầng mây cao: mọi lời chúc tốt đẹp đang hội tụ về phía cậu.',
+    'Khép lại cấp ba thật rực rỡ và mở ra chương mới thật nhẹ nhàng nhé.',
+  ],
+};
+
+export const THE_HORIZON_CONTENT = {
+  eyebrow: 'TRẠM 05 · PHÍA CHÂN TRỜI',
+  title: 'MỌI KẾT THÚC ĐỀU LÀ MỘT KHỞI ĐẦU MỚI.',
+  paragraphs: [
+    'Vậy là chuyến khám phá bầu trời nhỏ này cũng sắp kết thúc rồi.',
+    'Chúc Trâm Anh có một buổi chụp kỷ yếu thật vui, có thật nhiều ảnh đẹp và lưu giữ được những khoảnh khắc đáng nhớ nhất của năm cuối cấp.',
+    'Chúc Trâm Anh bước sang một hành trình mới với thật nhiều may mắn, những cơ hội tốt và những người bạn tuyệt vời.',
+    'À, dù chúng mình chưa có nhiều dịp nói chuyện, nhưng tớ vẫn rất vui vì đã có cơ hội quen biết cậu. Hy vọng sau này sẽ có thêm nhiều dịp để trò chuyện và hiểu nhau hơn nhé!',
+  ],
+  emphasis: 'CHÚC TRANH MỌI ĐIỀU TỐT ĐẸP NHẤT!',
+};
+
+export const SHOOTING_STAR_WISHES = [
+  'Bắt được một ngôi sao băng! Chúc ngày hôm nay của cậu thật nhẹ nhàng và nhiều tiếng cười.',
+  'Sao băng vừa đi qua: gửi cậu thêm một chút may mắn cho kỳ thi sắp tới.',
+  'Khoảnh khắc nhỏ từ bầu trời: chúc Trâm Anh luôn giữ được ánh nhìn trong trẻo với thế giới.',
+  'Tín hiệu sao băng: mọi điều cậu đang ấp ủ sẽ dần thành hình thật đẹp.',
+  'Chúc Tranh luôn gặp thời tiết đẹp trong những ngày quan trọng.',
+  'Một vệt sáng thoáng qua để nhắc rằng cậu xứng đáng với những điều tốt đẹp nhất.',
+  'Sao băng gửi lời chúc: luôn bình an, tự tin và rạng rỡ nhé!',
+  'Thêm một ngôi sao may mắn vừa ghi tên cậu vào bầu trời đêm nay.',
+];
+
+export const SECRET_STAR_CONTENT = {
+  badge: 'CHÒM SAO SUPERNOVA BÍ MẬT',
+  title: 'CẬU ĐÃ TÌM THẤY BÍ MẬT NHỎ RỒI!',
+  message:
+    'Mong Trâm Anh hãy sống 1 cuộc đời là chính mình, cố gắng hết sức, chúc cậu thật tự tin, mọi hạnh phúc sẽ đến với Trâm Anh ---- Mlinh.',
+  constellationBanner: 'TRANH ĐÃ KHÁM PHÁ RA CHÒM SAO CỦA RIÊNG MÌNH!',
+};

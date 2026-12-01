@@ -1,0 +1,1389 @@
+/* =========================================================
+   BLUE HORIZON — Scene Styles (Opening, Sky Map, 5 Destinations, Secret & HUD)
+   ========================================================= */
+
+/* =========================================================
+   1. OPENING EXPERIENCE
+   ========================================================= */
+
+.opening-container {
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  position: relative;
+}
+
+.opening-halo {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, 85vw);
+  height: min(520px, 85vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 250, 255, 0.22) 0%,
+    rgba(197, 233, 255, 0.11) 34%,
+    rgba(115, 189, 245, 0.04) 56%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.opening-brand {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--ice-blue);
+  opacity: 0.92;
+}
+
+.opening-title {
+  font-size: var(--text-hero);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-top: 0.25rem;
+}
+
+.opening-subtitle-vi {
+  font-size: clamp(1.06rem, 0.96rem + 0.5vw, 1.35rem);
+  font-weight: 500;
+  color: var(--cloud-white);
+  max-width: 34ch;
+}
+
+.opening-subtitle-en {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--ice-blue);
+  opacity: 0.88;
+}
+
+.opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.15rem;
+}
+
+/* =========================================================
+   2. SKY MAP — MAIN NAVIGATION
+   ========================================================= */
+
+.scene--sky-map {
+  justify-content: flex-start;
+  padding-top: clamp(4.8rem, 8vh, 5.8rem);
+}
+
+.sky-map-header {
+  text-align: center;
+  margin-bottom: clamp(0.75rem, 2vh, 1.4rem);
+  max-width: 600px;
+}
+
+.sky-map-title {
+  font-size: var(--text-xl);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+.sky-map-hint {
+  font-size: var(--text-sm);
+  color: var(--white-muted);
+  margin-top: 0.35rem;
+}
+
+.sky-map-canvas {
+  position: relative;
+  width: min(1080px, 100%);
+  height: min(62vh, 540px);
+  min-height: 410px;
+  margin: auto 0;
+}
+
+/* Delicate orbital trajectory SVG behind map nodes */
+.sky-map-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.sky-node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  transition: transform 360ms var(--ease-cinematic), filter 360ms var(--ease-cinematic);
+  z-index: 2;
+}
+
+.sky-node:hover,
+.sky-node:focus-visible {
+  transform: translate(-50%, -54%) scale(1.06);
+  z-index: 5;
+}
+
+.sky-node__visual {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  transition: filter 360ms var(--ease-cinematic);
+}
+
+.sky-node:hover .sky-node__visual {
+  filter: drop-shadow(0 0 22px rgba(197, 233, 255, 0.75));
+}
+
+.sky-node__label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cloud-white);
+  text-shadow: 0 2px 12px rgba(9, 25, 54, 0.9);
+  white-space: nowrap;
+}
+
+.sky-node__sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ice-blue);
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sky-node__visited-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(115, 189, 245, 0.28);
+  border: 1px solid var(--ice-blue);
+  color: var(--cloud-white);
+}
+
+.sky-node__visited-dot svg {
+  width: 9px;
+  height: 9px;
+}
+
+/* Desktop Hover Tooltip */
+.sky-node__tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: 220px;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 25, 54, 0.9);
+  border: 1px solid rgba(197, 233, 255, 0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ice-blue);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-soft), transform 240ms var(--ease-soft);
+  box-shadow: 0 12px 30px rgba(9, 25, 54, 0.55);
+}
+
+.sky-node:hover .sky-node__tooltip,
+.sky-node:focus-visible .sky-node__tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Bespoke Celestial Mini-Shapes on Sky Map */
+.celestial-sun {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F5FAFF 0%, #C5E9FF 45%, #73BDF5 100%);
+  box-shadow: 0 0 32px rgba(245, 250, 255, 0.72), 0 0 60px rgba(115, 189, 245, 0.45);
+  animation: pulseSoft 4.2s ease-in-out infinite;
+}
+
+.celestial-stars {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.celestial-stars span {
+  position: absolute;
+  background: var(--cloud-white);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  box-shadow: 0 0 18px var(--ice-blue);
+}
+
+.celestial-stars span:nth-child(1) { width: 30px; height: 30px; top: 10px; left: 24px; }
+.celestial-stars span:nth-child(2) { width: 18px; height: 18px; top: 44px; left: 10px; opacity: 0.85; }
+.celestial-stars span:nth-child(3) { width: 22px; height: 22px; top: 38px; right: 8px; opacity: 0.9; }
+
+.celestial-cloud {
+  position: relative;
+  width: 82px;
+  height: 44px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(245, 250, 255, 0.96) 0%, rgba(197, 233, 255, 0.76) 100%);
+  box-shadow: 0 10px 28px rgba(115, 189, 245, 0.38);
+  animation: floatSlow 5.8s ease-in-out infinite;
+}
+
+.celestial-cloud::before,
+.celestial-cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.celestial-cloud::before { width: 38px; height: 38px; top: -18px; left: 14px; }
+.celestial-cloud::after { width: 28px; height: 28px; top: -12px; right: 14px; }
+
+.celestial-planet {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #C5E9FF 0%, #73BDF5 42%, #246BCE 82%, #102A56 100%);
+  box-shadow: 0 0 28px rgba(115, 189, 245, 0.55);
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.celestial-planet::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
+  margin-top: -48px;
+  border-radius: 50%;
+  border: 2px solid rgba(197, 233, 255, 0.72);
+  border-top-color: rgba(245, 250, 255, 0.95);
+  animation: orbitSpin 9s linear infinite;
+}
+
+.celestial-horizon {
+  position: relative;
+  width: 84px;
+  height: 58px;
+  overflow: hidden;
+  border-bottom: 1.5px solid rgba(197, 233, 255, 0.75);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.celestial-horizon::before {
+  content: '';
+  width: 52px;
+  height: 26px;
+  border-radius: 52px 52px 0 0;
+  background: linear-gradient(180deg, #F5FAFF 0%, #73BDF5 100%);
+  box-shadow: 0 0 28px rgba(245, 250, 255, 0.65);
+  animation: pulseSoft 4.8s ease-in-out infinite;
+}
+
+/* Secret Star Node on Sky Map */
+.sky-node--secret {
+  left: 50%;
+  top: 49%;
+}
+
+.celestial-secret {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+}
+
+.celestial-secret::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(245, 250, 255, 0.6);
+  animation: spinSlow 14s linear infinite;
+}
+
+.celestial-secret::after {
+  content: '';
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #F5FAFF, #C5E9FF);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  box-shadow: 0 0 30px rgba(245, 250, 255, 0.95);
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
+
+/* =========================================================
+   3. DESTINATION 1: THE SUN
+   ========================================================= */
+
+.sun-stage {
+  position: relative;
+  width: min(740px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sun-orb-hero {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #F5FAFF 0%, #C5E9FF 52%, rgba(115, 189, 245, 0.72) 100%);
+  box-shadow: 0 0 70px rgba(245, 250, 255, 0.85), 0 0 140px rgba(197, 233, 255, 0.55);
+  margin-bottom: 1.8rem;
+  animation: pulseSoft 5s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.sun-card {
+  width: 100%;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background: rgba(16, 42, 86, 0.42);
+  border: 1px solid rgba(245, 250, 255, 0.34);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 48px rgba(16, 42, 86, 0.32);
+}
+
+.sun-card__title {
+  font-size: var(--text-2xl);
+  margin: 0.5rem 0 1.4rem;
+}
+
+.sun-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: var(--text-base);
+  color: var(--cloud-white);
+  max-width: 56ch;
+  margin: 0 auto;
+  line-height: 1.78;
+}
+
+.sun-card__quote {
+  margin-top: 1.7rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(245, 250, 255, 0.22);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-base);
+  letter-spacing: 0.05em;
+  color: var(--ice-blue);
+}
+
+/* =========================================================
+   4. DESTINATION 2: WISH STARS & CONSTELLATION
+   ========================================================= */
+
+.scene--wish-stars {
+  justify-content: flex-start;
+  padding-top: clamp(4.6rem, 7.5vh, 5.6rem);
+}
+
+.wish-header {
+  width: min(980px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.wish-header__title {
+  font-size: var(--text-xl);
+  margin-top: 0.25rem;
+}
+
+.wish-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 42, 86, 0.6);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--ice-blue);
+}
+
+.wish-themes {
+  width: min(980px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.wish-theme-chip {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--white-muted);
+  background: rgba(16, 42, 86, 0.45);
+  border: 1px solid rgba(197, 233, 255, 0.16);
+  transition: color var(--dur-fast) var(--ease-soft),
+    background-color var(--dur-fast) var(--ease-soft),
+    border-color var(--dur-fast) var(--ease-soft);
+}
+
+.wish-theme-chip:hover,
+.wish-theme-chip.is-active {
+  color: var(--deep-navy);
+  background: var(--ice-blue);
+  border-color: var(--cloud-white);
+}
+
+.constellation-banner {
+  width: min(980px, 100%);
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, rgba(36, 107, 206, 0.55), rgba(115, 189, 245, 0.35));
+  border: 1px solid rgba(245, 250, 255, 0.48);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cloud-white);
+  box-shadow: 0 0 30px rgba(115, 189, 245, 0.35);
+}
+
+.starfield-board {
+  position: relative;
+  width: min(980px, 100%);
+  height: clamp(350px, 54vh, 470px);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse at 50% 45%, rgba(36, 107, 206, 0.22) 0%, rgba(9, 25, 54, 0.55) 100%);
+  border: 1px solid rgba(197, 233, 255, 0.16);
+  overflow: hidden;
+  contain: layout style;
+}
+
+.constellation-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.constellation-line {
+  stroke: rgba(197, 233, 255, 0.25);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  transition: stroke 600ms ease, opacity 600ms ease, stroke-width 600ms ease;
+}
+
+.constellation-line.is-lit {
+  stroke: rgba(245, 250, 255, 0.82);
+  stroke-width: 1.8;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 8px rgba(197, 233, 255, 0.85));
+}
+
+.wish-star-btn {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: transform 240ms var(--ease-cinematic), opacity 240ms var(--ease-soft);
+}
+
+.wish-star-btn.is-dimmed {
+  opacity: 0.24;
+}
+
+.wish-star-btn:hover,
+.wish-star-btn:focus-visible {
+  transform: translate(-50%, -50%) scale(1.24);
+  z-index: 4;
+}
+
+.wish-star-glyph {
+  width: calc(18px * var(--scale, 1));
+  height: calc(18px * var(--scale, 1));
+  background: rgba(197, 233, 255, 0.78);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  box-shadow: 0 0 14px rgba(115, 189, 245, 0.6);
+  transition: background 280ms ease, transform 280ms ease;
+}
+
+.wish-star-btn.is-opened .wish-star-glyph {
+  background: var(--cloud-white);
+  filter: drop-shadow(0 0 12px rgba(245, 250, 255, 0.95));
+}
+
+.wish-star-btn::after {
+  content: attr(data-num);
+  position: absolute;
+  bottom: -10px;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: rgba(197, 233, 255, 0.72);
+  pointer-events: none;
+}
+
+.wish-star-btn.is-opened::after {
+  color: var(--cloud-white);
+}
+
+/* Wish Modal */
+.wish-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(9, 25, 54, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-soft);
+}
+
+.wish-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wish-modal-card {
+  width: min(540px, 100%);
+  padding: clamp(1.6rem, 4vw, 2.5rem);
+  text-align: center;
+  transform: translateY(10px) scale(0.97);
+  transition: transform 320ms var(--ease-cinematic);
+}
+
+.wish-modal-backdrop.is-open .wish-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.wish-modal__theme {
+  display: inline-block;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: rgba(115, 189, 245, 0.22);
+  border: 1px solid rgba(197, 233, 255, 0.3);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ice-blue);
+  margin-bottom: 0.85rem;
+}
+
+.wish-modal__code {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cloud-white);
+  margin-bottom: 1rem;
+}
+
+.wish-modal__text {
+  font-size: clamp(1.02rem, 0.96rem + 0.35vw, 1.18rem);
+  line-height: 1.75;
+  color: var(--white-soft);
+  margin-bottom: 1.8rem;
+}
+
+.wish-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+/* =========================================================
+   5. DESTINATION 3: CLOUD NINE
+   ========================================================= */
+
+.cloud-nine-stage {
+  width: min(980px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.cloud-nine-header {
+  text-align: center;
+}
+
+.cloud-nine-header__title {
+  font-size: var(--text-2xl);
+  margin-top: 0.35rem;
+}
+
+.cloud-nine-header__sub {
+  color: var(--ice-blue);
+  font-size: var(--text-sm);
+  margin-top: 0.35rem;
+}
+
+.cloud-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.cloud-puff-card {
+  position: relative;
+  padding: 2.2rem 1.75rem 1.8rem;
+  border-radius: 44px;
+  background: linear-gradient(180deg, rgba(245, 250, 255, 0.24) 0%, rgba(197, 233, 255, 0.11) 100%);
+  border: 1px solid rgba(245, 250, 255, 0.36);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  text-align: center;
+  box-shadow: 0 16px 38px rgba(16, 42, 86, 0.22);
+  transition: transform 380ms var(--ease-cinematic), box-shadow 380ms var(--ease-cinematic), background-color 380ms ease;
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.cloud-puff-card:nth-child(2) { animation-delay: -1.6s; }
+.cloud-puff-card:nth-child(3) { animation-delay: -3.2s; }
+.cloud-puff-card:nth-child(4) { animation-delay: -4.8s; }
+
+.cloud-puff-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 54px rgba(16, 42, 86, 0.28), 0 0 36px rgba(245, 250, 255, 0.28);
+}
+
+.cloud-puff-card.is-puffing {
+  transform: scale(1.07);
+}
+
+.cloud-puff-card__badge {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ice-blue);
+  margin-bottom: 0.45rem;
+}
+
+.cloud-puff-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--cloud-white);
+}
+
+.cloud-puff-card__prompt {
+  margin-top: 0.65rem;
+  font-size: var(--text-xs);
+  color: var(--white-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cloud-puff-card__message {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(245, 250, 255, 0.24);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--cloud-white);
+  display: none;
+}
+
+.cloud-puff-card.is-revealed {
+  background: linear-gradient(180deg, rgba(245, 250, 255, 0.3) 0%, rgba(115, 189, 245, 0.2) 100%);
+}
+
+.cloud-puff-card.is-revealed .cloud-puff-card__prompt {
+  display: none;
+}
+
+.cloud-puff-card.is-revealed .cloud-puff-card__message {
+  display: block;
+  animation: fadeSlideUp 420ms var(--ease-cinematic) forwards;
+}
+
+/* =========================================================
+   6. DESTINATION 4: LUCKY PLANET
+   ========================================================= */
+
+.planet-stage {
+  width: min(720px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.4rem;
+}
+
+.planet-title {
+  font-size: var(--text-2xl);
+  margin-top: 0.3rem;
+}
+
+.planet-subtitle {
+  color: var(--ice-blue);
+  font-size: var(--text-base);
+}
+
+.planet-button {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  margin: 0.5rem 0;
+  transition: transform 350ms var(--ease-cinematic);
+}
+
+.planet-button:hover {
+  transform: scale(1.04);
+}
+
+.planet-sphere {
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #F5FAFF 0%, #C5E9FF 22%, #73BDF5 52%, #246BCE 80%, #102A56 100%);
+  box-shadow:
+    0 0 55px rgba(115, 189, 245, 0.62),
+    inset -18px -20px 36px rgba(16, 42, 86, 0.58);
+  transition: transform 900ms var(--ease-cinematic), box-shadow 500ms ease;
+}
+
+.planet-button.is-spinning .planet-sphere {
+  transform: rotate(360deg) scale(1.06);
+  box-shadow:
+    0 0 84px rgba(197, 233, 255, 0.92),
+    inset -18px -20px 36px rgba(16, 42, 86, 0.45);
+}
+
+.planet-ring {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(197, 233, 255, 0.58);
+  border-top-color: rgba(245, 250, 255, 0.95);
+  border-bottom-color: rgba(115, 189, 245, 0.25);
+  pointer-events: none;
+  animation: orbitSpin 11s linear infinite;
+}
+
+.planet-ring--outer {
+  width: 256px;
+  height: 256px;
+  border-width: 1px;
+  border-style: dashed;
+  border-color: rgba(197, 233, 255, 0.35);
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+.planet-result-box {
+  width: min(560px, 100%);
+  min-height: 120px;
+  padding: 1.5rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.planet-result-text {
+  font-size: clamp(1.04rem, 0.96rem + 0.4vw, 1.22rem);
+  line-height: 1.65;
+  color: var(--cloud-white);
+}
+
+/* =========================================================
+   7. DESTINATION 5: THE HORIZON
+   ========================================================= */
+
+.horizon-stage {
+  position: relative;
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.horizon-glow-arc {
+  width: min(460px, 85vw);
+  height: 110px;
+  border-radius: 460px 460px 0 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(245, 250, 255, 0.85) 0%, rgba(197, 233, 255, 0.4) 44%, transparent 74%);
+  margin-bottom: -24px;
+  pointer-events: none;
+  animation: horizonBreathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes horizonBreathe {
+  0% { transform: scale(0.98) translateY(4px); opacity: 0.82; }
+  100% { transform: scale(1.04) translateY(0); opacity: 1; }
+}
+
+.horizon-card {
+  width: 100%;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  background: rgba(16, 42, 86, 0.58);
+  border: 1px solid rgba(245, 250, 255, 0.34);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+}
+
+.horizon-title {
+  font-size: var(--text-xl);
+  letter-spacing: 0.12em;
+  margin: 0.5rem 0 1.4rem;
+}
+
+.horizon-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: var(--text-base);
+  line-height: 1.78;
+  color: var(--white-soft);
+  max-width: 58ch;
+  margin: 0 auto;
+}
+
+.horizon-emphasis {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--cloud-white);
+}
+
+.horizon-signature {
+  margin-top: 1.3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(197, 233, 255, 0.22);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--ice-blue);
+}
+
+/* =========================================================
+   8. SECRET STAR SCENE
+   ========================================================= */
+
+.secret-stage {
+  width: min(680px, 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.secret-beacon {
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.secret-beacon__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 250, 255, 0.55);
+  box-shadow: 0 0 36px rgba(197, 233, 255, 0.5);
+  animation: pulseSoft 3.2s ease-in-out infinite;
+}
+
+.secret-beacon__star {
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(135deg, #F5FAFF 0%, #C5E9FF 100%);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  box-shadow: 0 0 50px rgba(245, 250, 255, 0.95);
+}
+
+.secret-card {
+  padding: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.secret-card__title {
+  font-size: var(--text-2xl);
+  margin: 0.6rem 0 1.2rem;
+}
+
+.secret-card__message {
+  font-size: clamp(1.04rem, 0.98rem + 0.3vw, 1.18rem);
+  line-height: 1.8;
+  color: var(--white-soft);
+}
+
+/* =========================================================
+   9. HUD, WIDGETS & MODALS
+   ========================================================= */
+
+.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-hud);
+  padding: 0.9rem clamp(0.9rem, 3vw, 1.8rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.hud-top__left,
+.hud-top__right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  pointer-events: auto;
+  flex-wrap: wrap;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 42, 86, 0.58);
+  border: 1px solid rgba(197, 233, 255, 0.26);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--cloud-white);
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.hud-pill:hover {
+  background: rgba(36, 107, 206, 0.58);
+  border-color: rgba(245, 250, 255, 0.52);
+  transform: translateY(-1px);
+}
+
+.hud-pill svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.hud-pill--hidden {
+  display: none;
+}
+
+/* Audio Player Bar (Bottom Left) */
+.hud-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-hud);
+  padding: 0.9rem clamp(0.9rem, 3vw, 1.8rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.audio-widget {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 42, 86, 0.62);
+  border: 1px solid rgba(197, 233, 255, 0.24);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  max-width: 100%;
+}
+
+.audio-widget__btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(197, 233, 255, 0.18);
+  color: var(--cloud-white);
+  flex-shrink: 0;
+}
+
+.audio-widget__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.audio-widget__btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.audio-widget__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.audio-widget__title {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cloud-white);
+}
+
+.audio-widget__status {
+  font-size: 0.68rem;
+  color: var(--ice-blue);
+  opacity: 0.85;
+}
+
+.audio-widget__volume {
+  width: 68px;
+  accent-color: var(--sky-blue);
+  cursor: pointer;
+}
+
+/* Popover Panels (Journey Progress & Sky Forecast) */
+.hud-popover {
+  position: fixed;
+  top: 4.1rem;
+  right: clamp(0.9rem, 3vw, 1.8rem);
+  z-index: 40;
+  width: min(330px, calc(100vw - 1.8rem));
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.97);
+  transition: opacity 240ms ease, transform 260ms var(--ease-cinematic), visibility 0s linear 240ms;
+}
+
+.hud-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition: opacity 240ms ease, transform 260ms var(--ease-cinematic), visibility 0s linear 0s;
+}
+
+.hud-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.hud-popover__title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cloud-white);
+}
+
+.hud-popover__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ice-blue);
+}
+
+.hud-popover__close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(197, 233, 255, 0.12);
+}
+
+.progress-row span:last-child {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ice-blue);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(197, 233, 255, 0.14);
+  overflow: hidden;
+  margin: 0.85rem 0 1rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--ocean-blue), var(--sky-blue), var(--cloud-white));
+  transition: width 600ms var(--ease-cinematic);
+}
+
+.forecast-item {
+  margin-bottom: 0.85rem;
+}
+
+.forecast-item:last-child {
+  margin-bottom: 0;
+}
+
+.forecast-item__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 0.3rem;
+}
+
+.forecast-item__bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(197, 233, 255, 0.14);
+  overflow: hidden;
+}
+
+.forecast-item__fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--sky-blue), var(--cloud-white));
+  transition: width 900ms var(--ease-cinematic);
+}
+
+/* Shooting Star Toast Notification */
+.sky-toast {
+  position: fixed;
+  bottom: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: var(--z-toast);
+  width: min(480px, calc(100vw - 2rem));
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: rgba(16, 42, 86, 0.9);
+  border: 1px solid rgba(245, 250, 255, 0.42);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 18px 46px rgba(9, 25, 54, 0.65);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease, transform 360ms var(--ease-cinematic);
+}
+
+.sky-toast.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.sky-toast__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--ice-blue);
+  margin-bottom: 0.3rem;
+}
+
+.sky-toast__text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--cloud-white);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   10. RESPONSIVE ADAPTATIONS (Tablet, Mobile 390px, Small <=360px)
+   ========================================================= */
+
+@media (max-width: 820px) {
+  .scene--sky-map {
+    justify-content: flex-start;
+  }
+
+  .sky-map-canvas {
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .sky-map-paths {
+    display: none;
+  }
+
+  .sky-node,
+  .sky-node--secret {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    background: rgba(16, 42, 86, 0.38);
+    border: 1px solid rgba(197, 233, 255, 0.2);
+    backdrop-filter: blur(12px);
+    padding: 1rem 0.75rem;
+  }
+
+  .sky-node:hover,
+  .sky-node:focus-visible {
+    transform: translateY(-3px);
+  }
+
+  .sky-node--horizon-wide {
+    grid-column: 1 / -1;
+  }
+
+  .sky-node__tooltip {
+    display: none;
+  }
+
+  .sky-node__visual {
+    width: 78px;
+    height: 78px;
+  }
+
+  .cloud-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .starfield-board {
+    height: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scene {
+    padding: 4.8rem 1rem 4.8rem;
+  }
+
+  .hud-pill span {
+    display: none;
+  }
+
+  .hud-pill--with-text span {
+    display: inline;
+  }
+
+  .audio-widget {
+    border-radius: 22px;
+    max-width: calc(100vw - 1.8rem);
+  }
+
+  .audio-widget__volume {
+    width: 48px;
+  }
+
+  .planet-button {
+    width: 190px;
+    height: 190px;
+  }
+
+  .planet-sphere {
+    width: 124px;
+    height: 124px;
+  }
+
+  .planet-ring {
+    width: 190px;
+    height: 190px;
+  }
+
+  .planet-ring--outer {
+    width: 218px;
+    height: 218px;
+  }
+}
